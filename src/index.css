@@ -1,0 +1,434 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Theme Glow Variables */
+    --glow-cyan: rgba(6, 182, 212, 0.45);
+    --glow-purple: rgba(168, 85, 247, 0.45);
+    --glow-blue: rgba(59, 130, 246, 0.45);
+    --glow-emerald: rgba(16, 185, 129, 0.45);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #F8FAFC;
+    color: #0F172A;
+    color-scheme: light;
+  }
+
+  html.dark {
+    background-color: #050811;
+    color: #F1F5F9;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom sleek futuristic scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #38BDF8;
+}
+
+/* Custom range slider styling for simulator & settings */
+input[type="range"] {
+  accent-color: #06B6D4;
+}
+
+/* Animated gradient border angle property & 3D motion utilities */
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes edgeBorderSpin {
+  0% {
+    --border-angle: 0deg;
+  }
+  100% {
+    --border-angle: 360deg;
+  }
+}
+
+@keyframes edgeFloat3d {
+  0%, 100% {
+    transform: perspective(1200px) translateY(0px) rotateX(1.5deg) rotateY(-2deg);
+  }
+  50% {
+    transform: perspective(1200px) translateY(-12px) rotateX(-1.5deg) rotateY(2deg);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(-1deg);
+  }
+}
+
+@keyframes edgeShieldPulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes scanLineAnim {
+  0% {
+    top: 0%;
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0.2;
+  }
+}
+
+@keyframes neonPulseCyan {
+  0%, 100% {
+    box-shadow: 0 0 16px rgba(6, 182, 212, 0.28), inset 0 0 12px rgba(6, 182, 212, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(6, 182, 212, 0.55), inset 0 0 20px rgba(6, 182, 212, 0.25);
+  }
+}
+
+@keyframes neonPulsePurple {
+  0%, 100% {
+    box-shadow: 0 0 16px rgba(168, 85, 247, 0.28), inset 0 0 12px rgba(168, 85, 247, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(168, 85, 247, 0.55), inset 0 0 20px rgba(168, 85, 247, 0.25);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes radarSweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.edge-animated-border {
+  position: relative;
+  border: 1.5px solid transparent;
+  background-image:
+    linear-gradient(var(--edge-card-bg, rgba(255, 255, 255, 0.92)), var(--edge-card-bg, rgba(255, 255, 255, 0.92))),
+    conic-gradient(from var(--border-angle), rgba(6, 182, 212, 0.85), rgba(168, 85, 247, 0.75), rgba(59, 130, 246, 0.65), rgba(16, 185, 129, 0.45), rgba(6, 182, 212, 0.85));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  animation: edgeBorderSpin 7s linear infinite;
+}
+
+html.dark .edge-animated-border {
+  --edge-card-bg: #090E1C;
+}
+
+.edge-animated-border-dark {
+  position: relative;
+  border: 1.5px solid transparent;
+  background-image:
+    linear-gradient(rgba(7, 12, 26, 0.94), rgba(7, 12, 26, 0.94)),
+    conic-gradient(from var(--border-angle), rgba(34, 211, 238, 0.95), rgba(168, 85, 247, 0.8), rgba(59, 130, 246, 0.7), rgba(34, 211, 238, 0.95));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  animation: edgeBorderSpin 6s linear infinite;
+}
+
+.edge-animated-border-subtle {
+  position: relative;
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(var(--edge-subtle-bg, #FFFFFF), var(--edge-subtle-bg, #FFFFFF)),
+    conic-gradient(from var(--border-angle), rgba(6, 182, 212, 0.5), rgba(168, 85, 247, 0.4), rgba(59, 130, 246, 0.3), rgba(6, 182, 212, 0.5));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  animation: edgeBorderSpin 9s linear infinite;
+}
+
+html.dark .edge-animated-border-subtle {
+  --edge-subtle-bg: #0A1020;
+}
+
+@keyframes edgeBgBreathe {
+  0%, 100% {
+    transform: scale(1.02);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.edge-hero-float {
+  animation: edgeFloat3d 7.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.edge-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.edge-float-reverse {
+  animation: floatReverse 6s ease-in-out infinite;
+}
+
+.edge-bg-breathe {
+  animation: edgeBgBreathe 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.edge-shield-aura {
+  animation: edgeShieldPulse 5s ease-in-out infinite;
+}
+
+.edge-landing-glass .edge-animated-border-subtle {
+  --edge-subtle-bg: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+html.dark .edge-landing-glass .edge-animated-border-subtle {
+  --edge-subtle-bg: rgba(6, 11, 24, 0.68);
+}
+
+.edge-landing-glass .edge-animated-border {
+  --edge-card-bg: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+html.dark .edge-landing-glass .edge-animated-border {
+  --edge-card-bg: rgba(6, 11, 24, 0.72);
+}
+
+.edge-cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.edge-cyber-dots {
+  background-image: radial-gradient(rgba(34, 211, 238, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Futuristic SaaS Utility Classes */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+html.dark .glass-panel {
+  background: rgba(9, 14, 28, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.12);
+}
+
+.glass-panel-elevated {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(203, 213, 225, 0.7);
+  box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.06), 0 0 1px 1px rgba(255, 255, 255, 0.8) inset;
+}
+
+html.dark .glass-panel-elevated {
+  background: rgba(10, 16, 32, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 1px 1px rgba(56, 189, 248, 0.15) inset;
+}
+
+.glow-cyan {
+  box-shadow: 0 0 24px -4px rgba(6, 182, 212, 0.35);
+}
+
+.glow-purple {
+  box-shadow: 0 0 24px -4px rgba(168, 85, 247, 0.35);
+}
+
+.glow-blue {
+  box-shadow: 0 0 24px -4px rgba(59, 130, 246, 0.35);
+}
+
+.glow-emerald {
+  box-shadow: 0 0 24px -4px rgba(16, 185, 129, 0.35);
+}
+
+.hologram-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #22d3ee, #a855f7, #22d3ee, transparent);
+  box-shadow: 0 0 12px #22d3ee;
+  animation: scanLineAnim 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Gradient Text Classes */
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, #a855f7 0%, #ec4899 50%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-neon {
+  background: linear-gradient(90deg, #22d3ee 0%, #818cf8 35%, #c084fc 70%, #38bdf8 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 6s linear infinite;
+}
+
+/* Hologram corner bracket accents */
+.hud-corner {
+  position: relative;
+}
+
+.hud-corner::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #06b6d4;
+  border-left: 2px solid #06b6d4;
+  pointer-events: none;
+}
+
+.hud-corner::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 10px;
+  height: 10px;
+  border-bottom: 2px solid #a855f7;
+  border-right: 2px solid #a855f7;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Clean structured print styling for Security Reports */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  html.dark,
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+
+  .no-print,
+  aside,
+  header {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .print-report-sheet {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: none !important;
+  }
+
+  .print-report-sheet * {
+    color: #0F172A !important;
+    border-color: #CBD5E1 !important;
+  }
+}

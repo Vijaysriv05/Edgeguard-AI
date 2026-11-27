@@ -1,0 +1,10 @@
+{
+  "name": "EdgeGuard AI",
+  "description": "Edge-Based Smart Security Using Multi-Modal Sensor Fusion — real-time PIR motion, acoustic, and piezoelectric vibration monitoring, virtual sensor simulation, adaptive sensor fusion, alerting, and analytics.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
